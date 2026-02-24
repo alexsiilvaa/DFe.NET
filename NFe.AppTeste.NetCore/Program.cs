@@ -334,10 +334,10 @@ namespace NFe.AppTeste.NetCore
                 {
                     RetornoNfeDistDFeInt retornoNFeDistDFe = null;
                     using (var _certificado = CertificadoDigital.ObterCertificado(_configuracoes.CfgServico.Certificado))
-                    using (var servicoNFe = new ServicosNFe(_configuracoes.CfgServico, _certificado))
-                        retornoNFeDistDFe = servicoNFe.NfeDistDFeInteresse(ufAutor: _configuracoes.Emitente.enderEmit.UF.ToString(),
-                                                                           documento: _configuracoes.Emitente.CNPJ,
-                                                                           ultNSU: ultimoNsu.ToString());
+                        using (var servicoNFe = new ServicosNFe(_configuracoes.CfgServico, _certificado))
+                            retornoNFeDistDFe = servicoNFe.NfeDistDFeInteresse(ufAutor: _configuracoes.Emitente.enderEmit.UF.ToString(),
+                                                                            documento: _configuracoes.Emitente.CNPJ,
+                                                                            ultNSU: ultimoNsu.ToString());
 
                     var lote = retornoNFeDistDFe.Retorno.loteDistDFeInt;
                     if (lote == null || !lote.Any())
@@ -361,7 +361,7 @@ namespace NFe.AppTeste.NetCore
 
                     await Task.Delay(2000); //https://github.com/ZeusAutomacao/DFe.NET/issues/568#issuecomment-339862458
 
-                } while (true);
+                } while (false);
             }
             catch (Exception ex)
             {

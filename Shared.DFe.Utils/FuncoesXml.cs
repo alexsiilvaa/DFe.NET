@@ -104,14 +104,7 @@ namespace DFe.Utils
             var keyNomeClasseEmUso = typeof(T).FullName;
             var serializador = BuscarNoCache(keyNomeClasseEmUso, typeof(T));
             var stream = new FileStream(arquivo, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-            try
-            {
-                return (T) serializador.Deserialize(stream);
-            }
-            finally
-            {
-                stream.Close();
-            }
+            return (T) serializador.Deserialize(stream);
         }
 
         /// <summary>

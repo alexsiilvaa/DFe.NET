@@ -174,6 +174,7 @@ namespace NFe.Danfe.AppTeste.NetCore
                     var report = GeraClasseDanfeFrNFe(xml);
                     byte[] bytes = report.ExportarPng();
                     Funcoes.SalvaArquivoGerado(caminho, ".png", bytes);
+                    throw new Exception("Teste de exceção para verificar o tratamento de erros. O arquivo .png foi gerado normalmente, mas esta mensagem de erro é proposital para teste.");
                 }
                 catch (Exception ex)
                 {

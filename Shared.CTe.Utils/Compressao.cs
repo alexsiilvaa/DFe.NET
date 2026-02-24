@@ -59,7 +59,7 @@ namespace CTe.Utils
         {
             var bytes = Encoding.UTF8.GetBytes(str);
 
-            using (var msi = new MemoryStream(bytes))
+            var msi = new MemoryStream(bytes);
             using (var mso = new MemoryStream())
             {
                 using (var gs = new GZipStream(mso, CompressionMode.Compress))

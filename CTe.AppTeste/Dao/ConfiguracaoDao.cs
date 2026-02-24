@@ -55,8 +55,6 @@ namespace CTe.AppTeste.Dao
                 var xmlSerializer = new XmlSerializer(typeof(Configuracao));
 
                 xmlSerializer.Serialize(XmlWriter.Create(stream), configuracao);
-
-                stream.Flush();
             }
         }
 
